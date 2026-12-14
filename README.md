@@ -16,7 +16,19 @@ output "policy_json" {
 }
 ```
 
-Run `terraform init`, then `terraform plan` in an empty working directory containing the example. Inspect the JSON in the plan. For an offline preview from a clone use [examples/preview](examples/preview). Run `terraform test` from the repository root.
+## Export a policy without deploying anything
+
+Save the example as `main.tf` in an empty directory with Git, Terraform and Python 3 installed. Initialization downloads the module. This example only plans the output and saves a local file.
+
+```sh
+terraform init
+terraform plan "-out=preview.tfplan"
+terraform show -json preview.tfplan | python3 -c 'import json,sys,pathlib; pathlib.Path("policy.json").write_text(json.load(sys.stdin)["planned_values"]["outputs"]["policy_json"]["value"],encoding="utf-8")'
+```
+
+Inspect `policy.json`. The single workload should use `observe` and contain both example hostnames. Keep the plan out of version control. [Validate a policy with GitHub Actions](https://github.com/Ironlined/https-egress-action) or [compare a routed gateway with AWS Network Firewall](https://ironlined.dev/vpc-domain-filtering.html#choices) before choosing a deployment model.
+
+For an offline preview from a clone use [examples/preview](examples/preview). Run `terraform test` from the repository root.
 
 The required **workloads** list contains canonical, disjoint RFC 1918 networks and nonempty lists of exact ASCII DNS names. It rejects wildcards, IP literals, URLs and host bits. **policy_json** normalizes case, removes duplicate hostnames and limits the output to 4,000 characters. Treat plans and state as confidential because they contain destinations.
 
