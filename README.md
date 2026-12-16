@@ -2,9 +2,13 @@
 
 Build a deterministic observe-mode policy locally for one or two private IPv4 networks. Terraform 1.6 or newer. No AWS provider, credentials, subscription, network changes or infrastructure costs for the root module.
 
+## Install from the [Terraform Registry](https://registry.terraform.io/modules/Ironlined/https-egress/aws/1.0.0)
+
 ```hcl
 module "egress" {
-  source = "git::https://github.com/Ironlined/terraform-aws-https-egress.git?ref=v1.0.0"
+  source  = "Ironlined/https-egress/aws"
+  version = "1.0.0"
+
   workloads = [{
     source = "10.20.10.0/24"
     hosts  = ["api.example.com", "files.example.com"]
@@ -26,7 +30,7 @@ terraform plan "-out=preview.tfplan"
 terraform show -json preview.tfplan | python3 -c 'import json,sys,pathlib; pathlib.Path("policy.json").write_text(json.load(sys.stdin)["planned_values"]["outputs"]["policy_json"]["value"],encoding="utf-8")'
 ```
 
-Inspect `policy.json`. The single workload should use `observe` and contain both example hostnames. Keep the plan out of version control. [Validate a policy with GitHub Actions](https://github.com/Ironlined/https-egress-action) or [compare a routed gateway with AWS Network Firewall](https://ironlined.dev/vpc-domain-filtering.html#choices) before choosing a deployment model.
+Inspect `policy.json`. The single workload should use `observe` and contain both example hostnames. Keep the plan out of version control. [Validate a policy with GitHub Actions](https://github.com/marketplace/actions/ironlined-https-egress-policy-check) or [compare a routed gateway with AWS Network Firewall](https://ironlined.dev/vpc-domain-filtering.html#choices) before choosing a deployment model.
 
 For an offline preview from a clone use [examples/preview](examples/preview). Run `terraform test` from the repository root.
 
