@@ -6,7 +6,7 @@ Build a deterministic observe-mode policy locally for one or two private IPv4 ne
 
 ```hcl
 module "egress" {
-  source  = "Ironlined/https-egress/aws"
+  source  = "registry.terraform.io/Ironlined/https-egress/aws"
   version = "1.0.0"
 
   workloads = [{
@@ -22,7 +22,7 @@ output "policy_json" {
 
 ## Export a policy without deploying anything
 
-Save the example as `main.tf` in an empty directory with Git, Terraform and Python 3 installed. Initialization downloads the module. This example only plans the output and saves a local file.
+Save the example as `main.tf` in an empty directory with Git, Terraform and Python 3 installed. The explicit Registry hostname works with Terraform and OpenTofu. For OpenTofu, use `tofu` in place of `terraform` in the commands below. Initialization downloads the module. This example only plans the output and saves a local file.
 
 ```sh
 terraform init
