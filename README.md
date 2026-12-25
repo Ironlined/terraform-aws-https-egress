@@ -2,11 +2,11 @@
 
 Build a deterministic observe-mode policy locally for one or two private IPv4 networks. Terraform 1.6 or newer. No AWS provider, credentials, subscription, network changes or infrastructure costs for the root module.
 
-## Install from the [Terraform Registry](https://registry.terraform.io/modules/Ironlined/https-egress/aws/1.0.0)
+## Install from the [Terraform Registry](https://registry.terraform.io/modules/ironlined/https-egress/aws/1.0.0)
 
 ```hcl
 module "egress" {
-  source  = "registry.terraform.io/Ironlined/https-egress/aws"
+  source  = "registry.terraform.io/ironlined/https-egress/aws"
   version = "1.0.0"
 
   workloads = [{
